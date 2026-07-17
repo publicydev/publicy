@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PUBLICY</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* ================= RESET & BASE ================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0B1C2D;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* ================= HEADER & NAV ================= */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            background:#F4A100 ;
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 8%;
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+            border-bottom: 1px solid rgba(244, 161, 0, 0.1);
+        }
+
+        header .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        header img {
+            height: 60px;
+            width: auto;
+            transition: 0.3s;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            margin-left: 30px;
+            font-weight: 500;
+            position: relative;
+            transition: 0.3s ease;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: rgba(11, 28, 45, 0.95);
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            width: 0%;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: rgba(11, 28, 45, 0.95);
+            transition: 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hamburger Menu Icon */
+        .menu-toggle {
+            display: none;
+            font-size: 24px;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .menu-toggle:hover {
+            color: #F4A100;
+        }
+
+        /* ================= HERO SECTION ================= */
+        .hero {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+                        url("https://images.unsplash.com/photo-1492724441997-5dc865305da7") no-repeat center center/cover;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+            animation: fadeInUp 1s ease;
+        }
+
+        /* العنوان الرئيسي للشعار مكبّر وفخم */
+        .hero-content h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 58px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, #ffffff, #F4A100);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* الوصف الفخم في سطر مستقل */
+        .hero-content p {
+            font-family: 'Poppins', sans-serif;
+            font-size: 22px;
+            color: #cbd5e1;
+            font-weight: 300;
+            font-style: italic;
+            letter-spacing: 0.5px;
+        }
+
+        /* ================= SECTIONS ================= */
+        section {
+            padding: 100px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 38px;
+            font-weight: 700;
+            margin-bottom: 50px;
+            color: #ffffff;
+            position: relative;
+        }
+
+        .section-title span {
+            color: #F4A100;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: #F4A100;
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        /* ================= ABOUT ================= */
+        .about-text {
+            text-align: center;
+            max-width: 800px;
+            margin: auto;
+            font-size: 18px;
+            line-height: 1.8;
+            color: #94a3b8;
+        }
+
+        /* ================= SERVICES ================= */
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-box {
+            background: #12263A;
+            padding: 40px 30px;
+            border-radius: 20px;
+            transition: all 0.4s ease;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-box i {
+            font-size: 45px;
+            color: #F4A100;
+            margin-bottom: 25px;
+            transition: 0.3s;
+        }
+
+        .service-box:hover {
+            transform: translateY(-10px);
+            background: #18344F;
+            border-color: rgba(244, 161, 0, 0.3);
+            box-shadow: 0 15px 35px rgba(244, 161, 0, 0.1);
+        }
+
+        .service-box:hover i {
+            transform: scale(1.1);
+        }
+
+        .service-box h3 {
+            margin-bottom: 15px;
+            font-size: 20px;
+            font-family: 'Montserrat', sans-serif;
+            color: #ffffff;
+        }
+
+        .service-box p {
+            color: #94a3b8;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* ================= INTERACTIVE CONNECT & FAQ SECTION ================= */
+        .connect-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* FAQ Accordion Styles */
+        .faq-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .faq-item {
+            background: #12263A;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: 0.3s;
+        }
+
+        .faq-question {
+            padding: 20px;
+            font-weight: 500;
+            font-size: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+            transition: 0.3s;
+        }
+
+        .faq-question:hover {
+            color: #F4A100;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s cubic-bezier(0, 1, 0, 1);
+            background: rgba(11, 28, 45, 0.4);
+            color: #94a3b8;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .faq-answer p {
+            padding: 20px;
+        }
+
+        .faq-item.active {
+            border-color: rgba(244, 161, 0, 0.3);
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 1000px;
+            transition: max-height 0.3s cubic-bezier(1, 0, 1, 0);
+        }
+
+        .faq-question i {
+            transition: 0.3s;
+            color: #F4A100;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        /* Social Quick Connect Cards */
+        .social-cards-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .social-card {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: #12263A;
+            padding: 20px 25px;
+            border-radius: 15px;
+            text-decoration: none;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .social-card i {
+            font-size: 32px;
+            transition: 0.3s;
+        }
+
+        .social-card.fb i { color: #1877F2; }
+        .social-card.ig i { color: #E1306C; }
+        .social-card.tk i { color: #ffffff; }
+
+        .social-card-info h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 17px;
+            margin-bottom: 4px;
+        }
+
+        .social-card-info p {
+            font-size: 13px;
+            color: #94a3b8;
+        }
+
+        .social-card:hover {
+            transform: translateX(10px);
+            border-color: #F4A100;
+            background: #18344F;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* ================= FOOTER ================= */
+        .footer {
+            background: #081421;
+            padding: 80px 8% 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer h3 {
+            color: #F4A100;
+            margin-bottom: 25px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 20px;
+        }
+
+        .footer p, .footer a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 14px;
+            line-height: 2;
+            margin-bottom: 10px;
+            transition: 0.3s;
+        }
+
+        .footer a:hover {
+            color: #F4A100;
+            padding-left: 5px;
+        }
+
+        .social-icons {
+            margin-top: 15px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            margin-right: 10px;
+            font-size: 18px;
+            color: white;
+            transition: 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: #F4A100;
+            color: #0B1C2D;
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            background: #06101A;
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
+            font-size: 13px;
+            border-top: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        /* ================= ANIMATIONS ================= */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ================= RESPONSIVE ================= */
+        @media(max-width:992px) {
+            header {
+                padding: 15px 5%;
+            }
+            nav a {
+                margin-left: 20px;
+            }
+            .connect-wrapper {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+
+        @media(max-width:768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                position: absolute;
+                top: 100%;
+                left: -100%;
+                width: 100%;
+                height: 100vh;
+                background: #0B1C2D;
+                flex-direction: column;
+                padding-top: 50px;
+                transition: 0.5s ease;
+                box-shadow: 0 10px 15px rgba(0,0,0,0.3);
+            }
+
+            nav.active {
+                left: 0;
+            }
+
+            nav a {
+                margin: 20px 0;
+                font-size: 18px;
+            }
+
+            /* ملاءمة الشعار والوصف على الهواتف ليظهر بشكل متناسق وممتاز */
+            .hero-content h1 {
+                font-size: 34px;
+                margin-bottom: 15px;
+            }
+
+            .hero-content p {
+                font-size: 16px;
+            }
+
+            section {
+                padding: 80px 5%;
+            }
+
+            .section-title {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo-container">
+    <img src="logo.png" alt="PUBLICY Logo" style="height: 95px; width: auto; object-fit: contain;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+</div>
+    
+    <div class="menu-toggle" id="mobile-menu">
+        <i class="fas fa-bars"></i>
+    </div>
+    
+    <nav id="nav-list">
+        <a href="#home">Accueil</a>
+        <a href="#about">À propos</a>
+        <a href="#services">Services</a>
+        <a href="#connect">Rejoignez-nous</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <!-- السطر الأول: الشعار الرئيسي الكبير والفخم -->
+        <h1>AGENCE PUBLICITAIRE & IMPRESSION & TECHNOLOGIES & DÉVELOPPEMENT WEB</h1>
+        <!-- السطر الثاني: الوصف المميز -->
+        <p>"La communication visuelle par excellence, la technologie sans limites."</p>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <h2 class="section-title">À propos de <span>nous</span></h2>
+    <p class="about-text">
+        Chez <strong>PUBLICY</strong>, nous donnons vie à vos ambitions. Spécialisés dans la communication visuelle intégrale, 
+        nous accompagnons les marques dans leur transformation à travers des designs percutants, des impressions de haute précision 
+        et des solutions digitales modernes. Chaque projet est façonné avec rigueur pour propulser votre visibilité.
+    </p>
+</section>
+
+<!-- SERVICES -->
+<section id="services" style="background: #091726;">
+    <h2 class="section-title">Nos <span>Services</span></h2>
+
+    <div class="services">
+        <div class="service-box">
+            <i class="fas fa-palette"></i>
+            <h3>Conception Graphic</h3>
+            <p>Logos uniques, chartes graphiques rigoureuses et identités visuelles complètes pour affirmer votre marque.</p>
+        </div>
+
+        <div class="service-box">
+            <i class="fas fa-print"></i>
+            <h3>Impression Numérique</h3>
+            <p>Cartes de visite haut de gamme, flyers élégants et brochures impeccables pour vos supports physiques.</p>
+        </div>
+
+        <div class="service-box">
+            <i class="fas fa-ad"></i>
+            <h3>Grand Format</h3>
+            <p>Bâches géantes, panneaux de signalisation publicitaires et habillages vitrines durables et visibles.</p>
+        </div>
+
+        <div class="service-box">
+            <i class="fas fa-code"></i>
+            <h3>Développement Web</h3>
+            <p>Création de sites web ultra-rapides, d'applications modernes et de vitrines digitales interactives.</p>
+        </div>
+
+        <div class="service-box">
+            <i class="fas fa-gift"></i>
+            <h3>Objets Publicitaires</h3>
+            <p>Goodies d'entreprise, stylos personnalisés, t-shirts, mugs et cadeaux corporatifs sur-mesure.</p>
+        </div>
+    </div>
+</section>
+
+<!-- INTERACTIVE CONNECT SECTION -->
+<section id="connect">
+    <h2 class="section-title">Rejoignez-<span>nous</span></h2>
+    
+    <div class="connect-wrapper">
+        <!-- FAQ Accordions (Interactive CSS/JS) -->
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question">
+                    Comment démarrer un projet ?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Il vous suffit de nous envoyer un message privé sur nos réseaux sociaux officiels (Facebook, Instagram, ou TikTok). Notre équipe commerciale vous répondra en quelques minutes.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Quels sont vos délais de livraison ?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Les délais varient selon la nature du travail. Les conceptions graphiques prennent généralement 2 à 4 jours, tandis que les travaux d'impression dépendent de la quantité souhaitée.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Proposez-vous des services à distance ?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Oui, absolument ! La conception graphique et le développement web se font entièrement à distance avec des révisions en temps réel pour convenir parfaitement à vos attentes.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Social Quick Access Cards -->
+        <div class="social-cards-container">
+            <!-- Facebook Card -->
+            <a href="https://www.facebook.com/people/Publicy/61580605618400" target="_blank" class="social-card fb">
+                <i class="fab fa-facebook-f"></i>
+                <div class="social-card-info">
+                    <h4>Suivez-nous sur Facebook</h4>
+                    <p>Découvrez notre actualité et contactez-nous en ligne.</p>
+                </div>
+            </a>
+
+            <!-- Instagram Card -->
+            <a href="https://www.instagram.com/publicy34" target="_blank" class="social-card ig">
+                <i class="fab fa-instagram"></i>
+                <div class="social-card-info">
+                    <h4>Rejoignez notre Instagram</h4>
+                    <p>Découvrez notre univers visuel et inspirations au quotidien.</p>
+                </div>
+            </a>
+
+            <!-- TikTok Card -->
+            <a href="https://www.tiktok.com/@publicydev" target="_blank" class="social-card tk">
+                <i class="fab fa-tiktok"></i>
+                <div class="social-card-info">
+                    <h4>Abonnez-vous sur TikTok</h4>
+                    <p>Suivez les coulisses et l'avancement de nos projets en vidéo.</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<div class="footer">
+    <!-- 1️⃣ Agency info & Socials -->
+    <div>
+        <h3 style="font-size:22px; font-weight:700;">PUBLICY</h3>
+        <p>Transformez vos idées en projets visibles, professionnels et modernes.</p>
+        <div class="social-icons">
+            <a href="https://www.facebook.com/people/Publicy/61580605618400" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/publicy34" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.tiktok.com/@publicydev" target="_blank"><i class="fab fa-tiktok"></i></a>
+        </div>
+    </div>
+
+    <!-- 2️⃣ Services Quicklinks -->
+    <div>
+        <h3>Nos Services</h3>
+        <a href="#services">Conception Graphique</a>
+        <a href="#services">Impression Numérique</a>
+        <a href="#services">Impression Grand Format</a>
+        <a href="#services">Développement Web</a>
+        <a href="#services">Objets Publicitaires</a>
+    </div>
+
+    <!-- 3️⃣ Social Connect -->
+    <div>
+        <h3>Réseaux Sociaux</h3>
+        <p>Restez connectés avec nous sur toutes les plateformes pour suivre nos dernières créations et actualités.</p>
+    </div>
+</div>
+
+<div class="footer-bottom">
+    &copy; 2026 PUBLICY - Tous droits réservés.
+</div>
+
+<!-- JAVASCRIPT FOR MOBILE MENU & FAQ INTERACTIVE ACCORDION -->
+<script>
+    // 1. Mobile Menu Logic
+    const mobileMenuBtn = document.getElementById('mobile-menu');
+    const navList = document.getElementById('nav-list');
+    const navLinks = document.querySelectorAll('nav a');
+
+    mobileMenuBtn.addEventListener('click', () => {
+        navList.classList.toggle('active');
+        const icon = mobileMenuBtn.querySelector('i');
+        if(navList.classList.contains('active')) {
+            icon.classList.replace('fa-bars', 'fa-times');
+        } else {
+            icon.classList.replace('fa-times', 'fa-bars');
+        }
+    });
+
+    navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            navList.classList.remove('active');
+            mobileMenuBtn.querySelector('i').classList.replace('fa-times', 'fa-bars');
+        });
+    });
+
+    // 2. Interactive FAQ Accordion Logic
+    const faqItems = document.querySelectorAll('.faq-item');
+
+    faqItems.forEach(item => {
+        const question = item.querySelector('.faq-question');
+        question.addEventListener('click', () => {
+            // إغلاق أي عنصر آخر مفتوح
+            faqItems.forEach(i => {
+                if(i !== item) {
+                    i.classList.remove('active');
+                }
+            });
+            // فتح أو إغلاق العنصر الحالي
+            item.classList.toggle('active');
+        });
+    });
+</script>
+
+</body>
+</html>
